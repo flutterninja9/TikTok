@@ -24,34 +24,15 @@ class ApplicationCoorindator: ObservableObject {
         flow = .signup
     }
     
+    func moveToOnboarding() {
+        flow = .onboarding
+    }
+    
+    func moveToHome() {
+        flow = .home
+    }
+    
     func logout() {
         flow = .signup
-    }
-    
-    func createSignupViewModel() -> SignupViewModel {
-        var vm = SignupViewModel()
-        vm.onSuccess = {
-            self.flow = .onboarding
-        }
-        
-        return vm
-    }
-    
-    func createOnboardingViewModel() -> OnboardingViewModel {
-        var vm = OnboardingViewModel()
-        vm.onSuccess = {
-            self.flow = .home
-        }
-        
-        return vm
-    }
-    
-    func createHomeViewModel() -> HomeViewModel {
-        var vm = HomeViewModel()
-        vm.onLogout = {
-            self.flow = .signup
-        }
-        
-        return vm
     }
 }
