@@ -9,7 +9,7 @@ import SwiftUI
 import Combine
 
 struct SignupViewCoordinator: View {
-    @StateObject var coordinator: SignupCoorindator
+    @StateObject private var coordinator = SignupCoorindator()
     let onSuccess: () -> Void
     
     var body: some View {

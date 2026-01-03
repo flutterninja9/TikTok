@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct OnboardingViewCoordinator: View {
-    @StateObject var coordinator: OnboardingCoordinator
+    @StateObject private var coordinator = OnboardingCoordinator()
     var onSuccess: () -> Void
     
     var body: some View {

@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct HomeViewCoordinator: View {
-    @StateObject var coordinator: HomeCoorindator
+    @StateObject private var coordinator = HomeCoorindator()
     var onLogout: () -> Void
     
     var body: some View {

@@ -10,9 +10,6 @@ import SwiftUI
 @main
 struct TikTokApp: App {
     @StateObject private var coordinator = ApplicationCoorindator()
-    let signupCoordinator = SignupCoorindator()
-    let onboardingCoordinator = OnboardingCoordinator()
-    let homeCoorindator = HomeCoorindator()
 
     var body: some Scene {
         WindowGroup {
@@ -21,17 +18,15 @@ struct TikTokApp: App {
                 case .splash:
                     SplashView()
                 case .signup:
-                    SignupViewCoordinator(coordinator: signupCoordinator) {
+                    SignupViewCoordinator {
                         coordinator.moveToOnboarding()
                     }
                 case .onboarding:
-                    OnboardingViewCoordinator(
-                        coordinator: onboardingCoordinator
-                    ) {
+                    OnboardingViewCoordinator {
                         coordinator.moveToHome()
                     }
                 case .home:
-                    HomeViewCoordinator(coordinator: homeCoorindator) {
+                    HomeViewCoordinator {
                         coordinator.logout()
                     }
                 }
