@@ -14,7 +14,28 @@ struct SignupViewCoordinator: View {
     
     var body: some View {
         NavigationStack(path: $coordinator.path) {
-            coordinator.start(onSuccess: onSuccess)
+            LoginView(vm: createVm())
+                .navigationDestination(for: SignupFlow.self) { path in
+                    switch path {
+                    case .signUpBirthdayEntry:
+                        Text("Step 2")
+                    case .phoneOrEmail:
+                        Text("Step 3")
+                    case .phoneOtp:
+                        Text("Step 4")
+                    case .createPassword:
+                        Text("Step 5")
+                    case .createNickname:
+                        Text("Step 6")
+                    }
+                }
         }
+    }
+    
+    private func createVm() -> SignupViewModel {
+        let vm = SignupViewModel()
+        vm.onSuccess = onSuccess
+        
+        return vm
     }
 }
